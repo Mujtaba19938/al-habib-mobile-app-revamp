@@ -32,7 +32,7 @@ lib/features/   login, dashboard, menu, transfer, bills
 ```
 
 ## To do before production
-- Replace the "AH" text wordmark in `login_screen.dart` with the official crest asset.
+- `assets/images/bank_crest.png` is cropped from a screenshot (172 px). Swap in the official high-res crest at the same path for production.
 - Bundle "Inter Tight" (or the brand font) in `assets/fonts` and set `fontFamily` in `app_theme.dart`.
 
 ## APK builds

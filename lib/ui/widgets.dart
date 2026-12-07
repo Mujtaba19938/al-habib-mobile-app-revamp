@@ -355,10 +355,10 @@ class PrimaryButton extends StatelessWidget {
       ButtonTone.black => (c.cta, c.onCta, null),
       ButtonTone.yellow => (c.accent, c.text, null),
       ButtonTone.outlineLight => (
-        Colors.transparent,
-        c.onHero,
-        BorderSide(color: c.onHero.withValues(alpha: 0.35)),
-      ),
+          Colors.transparent,
+          c.onHero,
+          BorderSide(color: c.onHero.withValues(alpha: 0.35)),
+        ),
     };
     return SizedBox(
       height: 54,
@@ -506,9 +506,8 @@ class FieldTile extends StatelessWidget {
                       value ?? placeholder,
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight: value == null
-                            ? FontWeight.w400
-                            : FontWeight.w600,
+                        fontWeight:
+                            value == null ? FontWeight.w400 : FontWeight.w600,
                         color: value == null ? c.textMuted : c.text,
                       ),
                     ),

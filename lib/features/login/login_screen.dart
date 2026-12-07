@@ -154,27 +154,24 @@ class _Wordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = HabibColors.of(context);
-    // TODO: replace with the official bank crest asset.
     return Row(
       children: [
         Container(
-          width: 36,
-          height: 36,
+          width: 48,
+          height: 48,
+          padding: const EdgeInsets.all(Space.xs),
           decoration: BoxDecoration(
-            color: c.primary,
-            borderRadius: BorderRadius.circular(Radii.sm - 2),
+            color: c.surface,
+            borderRadius: BorderRadius.circular(Radii.sm),
           ),
-          alignment: Alignment.center,
-          child: Text(
-            'AH',
-            style: TextStyle(
-              color: c.onHero,
-              fontWeight: FontWeight.w800,
-              fontSize: 14,
-            ),
+          child: Image.asset(
+            'assets/images/bank_crest.png',
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+            semanticLabel: 'Bank AL Habib crest',
           ),
         ),
-        const SizedBox(width: Space.sm),
+        const SizedBox(width: Space.md),
         Text.rich(
           TextSpan(
             style: TextStyle(color: c.onHero, fontSize: 17),

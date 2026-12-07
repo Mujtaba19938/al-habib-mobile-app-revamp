@@ -86,8 +86,8 @@ class _TransferScreenState extends State<TransferScreen> {
     final payeeName = _payee == null
         ? null
         : _target == 0
-        ? MockData.payees[_payee!].name
-        : MockData.accounts.skip(1).elementAt(_payee!).title;
+            ? MockData.payees[_payee!].name
+            : MockData.accounts.skip(1).elementAt(_payee!).title;
     return Scaffold(
       backgroundColor: c.surface,
       body: Column(
