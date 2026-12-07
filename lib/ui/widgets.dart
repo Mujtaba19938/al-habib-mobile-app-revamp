@@ -157,12 +157,11 @@ class ContentSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = HabibColors.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(Radii.lg),
-        ),
+    // A Material (not a DecoratedBox) so ListTiles/InkWells inside show ink.
+    return Material(
+      color: c.surface,
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(Radii.lg),
       ),
       child: Padding(
         padding: padding,
