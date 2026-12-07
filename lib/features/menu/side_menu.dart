@@ -13,7 +13,7 @@ class SideMenu extends StatelessWidget {
     (Icons.credit_card_rounded, 'Credit Cards', null),
     (Icons.swap_horiz_rounded, 'Payments & Transfers', AppRoutes.transfer),
     (Icons.workspace_premium_outlined, 'Certificates', null),
-    (Icons.settings_outlined, 'Settings', null),
+    (Icons.settings_outlined, 'Settings', AppRoutes.settings),
     (Icons.mail_outline_rounded, 'Mail Box', null),
     (Icons.location_on_outlined, 'ATM / Branch Locator', null),
   ];
@@ -53,7 +53,7 @@ class SideMenu extends StatelessWidget {
                       child: Text(
                         MockData.firstName.characters.first,
                         style: TextStyle(
-                          color: c.text,
+                          color: c.hero,
                           fontWeight: FontWeight.w700,
                           fontSize: 20,
                         ),

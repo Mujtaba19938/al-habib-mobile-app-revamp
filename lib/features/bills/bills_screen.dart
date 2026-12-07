@@ -77,7 +77,7 @@ class _BillsScreenState extends State<BillsScreen> {
               label: 'Biller',
               icon: Icons.add_rounded,
               background: c.accent,
-              foreground: c.text,
+              foreground: c.hero,
               onTap: () {},
             ),
             bottom: bill == null
@@ -113,7 +113,7 @@ class _BillsScreenState extends State<BillsScreen> {
                         value: MockData.billers[_biller],
                         leading: CircleAvatar(
                           radius: 16,
-                          backgroundColor: c.hero,
+                          backgroundColor: c.inverseSurface,
                           child: Icon(
                             Icons.bolt_rounded,
                             size: 18,
@@ -214,7 +214,7 @@ class _StatusChip extends StatelessWidget {
       label: paid ? 'Paid' : 'Unpaid',
       icon: paid ? Icons.check_circle_rounded : Icons.schedule_rounded,
       background: paid ? c.primary : c.accent,
-      foreground: paid ? c.onHero : c.text,
+      foreground: paid ? c.onHero : c.hero,
     );
   }
 }

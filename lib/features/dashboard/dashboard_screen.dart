@@ -95,6 +95,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               _TopBar(
                                 onMenu: () =>
                                     _scaffoldKey.currentState?.openDrawer(),
+                                onProfile: () => _open(AppRoutes.profile),
                               ),
                               const SizedBox(height: Space.xxxl),
                               Text(
@@ -225,8 +226,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onMenu});
+  const _TopBar({required this.onMenu, required this.onProfile});
   final VoidCallback onMenu;
+  final VoidCallback onProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -235,16 +237,16 @@ class _TopBar extends StatelessWidget {
       children: [
         Semantics(
           button: true,
-          label: 'Open menu',
+          label: 'Open profile',
           child: GestureDetector(
-            onTap: onMenu,
+            onTap: onProfile,
             child: CircleAvatar(
               radius: 22,
               backgroundColor: c.accent,
               child: Text(
                 MockData.firstName.characters.first,
                 style: TextStyle(
-                  color: c.text,
+                  color: c.hero,
                   fontWeight: FontWeight.w700,
                   fontSize: 18,
                 ),

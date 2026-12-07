@@ -99,7 +99,7 @@ class _TransferScreenState extends State<TransferScreen> {
               label: 'Payee',
               icon: Icons.add_rounded,
               background: c.accent,
-              foreground: c.text,
+              foreground: c.hero,
               onTap: () {},
             ),
             bottom: SegmentedPill(
@@ -134,7 +134,7 @@ class _TransferScreenState extends State<TransferScreen> {
                             : 'Select an account',
                         leading: CircleAvatar(
                           radius: 16,
-                          backgroundColor: c.hero,
+                          backgroundColor: c.inverseSurface,
                           child: Icon(
                             Icons.person_rounded,
                             size: 18,

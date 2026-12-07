@@ -19,6 +19,14 @@ abstract final class Palette {
   static const line = Color(0xFFE4E6E4);
   static const muted = Color(0xFF8A8F8C);
   static const danger = Color(0xFFD64545);
+
+  // Dark-mode surfaces.
+  static const darkSurface = Color(0xFF121413);
+  static const darkPanel = Color(0xFF1E2220);
+  static const darkLine = Color(0xFF2B302D);
+  static const darkRaised = Color(0xFF262B28);
+  static const darkText = Color(0xFFF2F4F3);
+  static const darkMuted = Color(0xFF9AA09C);
 }
 
 abstract final class Space {

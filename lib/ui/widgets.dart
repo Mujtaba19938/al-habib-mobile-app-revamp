@@ -122,7 +122,7 @@ class QuickActionTile extends StatelessWidget {
                 child: SizedBox(
                   height: 56,
                   width: double.infinity,
-                  child: Icon(icon, color: c.text, size: 22),
+                  child: Icon(icon, color: c.hero, size: 22),
                 ),
               ),
             ),
@@ -213,7 +213,7 @@ class ActivityRow extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 21,
-            backgroundColor: incoming ? c.primary : c.hero,
+            backgroundColor: incoming ? c.primary : c.inverseSurface,
             child: Icon(
               activity.icon,
               size: 20,
@@ -284,7 +284,8 @@ class FloatingNavBar extends StatelessWidget {
           height: 60,
           padding: const EdgeInsets.symmetric(horizontal: Space.sm),
           decoration: BoxDecoration(
-            color: c.surface,
+            color: c.isDark ? c.panel : c.surface,
+            border: c.isDark ? Border.all(color: c.line) : null,
             borderRadius: BorderRadius.circular(Radii.md),
             boxShadow: [
               BoxShadow(
@@ -311,8 +312,11 @@ class FloatingNavBar extends StatelessWidget {
         ),
         const SizedBox(width: Space.sm),
         Material(
-          color: c.cta,
-          borderRadius: BorderRadius.circular(Radii.md),
+          color: c.inverseSurface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Radii.md),
+            side: c.isDark ? BorderSide(color: c.line) : BorderSide.none,
+          ),
           child: InkWell(
             borderRadius: BorderRadius.circular(Radii.md),
             onTap: onAction,
@@ -353,7 +357,7 @@ class PrimaryButton extends StatelessWidget {
     final c = HabibColors.of(context);
     final (bg, fg, border) = switch (tone) {
       ButtonTone.black => (c.cta, c.onCta, null),
-      ButtonTone.yellow => (c.accent, c.text, null),
+      ButtonTone.yellow => (c.accent, c.hero, null),
       ButtonTone.outlineLight => (
           Colors.transparent,
           c.onHero,
@@ -416,6 +420,7 @@ class InfoPanel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.md),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Flexible(
                     child: Text(
@@ -424,7 +429,7 @@ class InfoPanel extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: Space.md),
-                  Expanded(
+                  Flexible(
                     child: Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: DefaultTextStyle.merge(
@@ -546,7 +551,7 @@ class SegmentedPill extends StatelessWidget {
     final c = HabibColors.of(context);
     final track = dark ? c.onHero.withValues(alpha: 0.1) : c.panel;
     final thumb = dark ? c.accent : c.cta;
-    final onThumb = dark ? c.text : c.onCta;
+    final onThumb = dark ? c.hero : c.onCta;
     final idle = dark ? c.onHeroMuted : c.textMuted;
     return Container(
       padding: const EdgeInsets.all(Space.xs),
@@ -685,8 +690,12 @@ class AccountCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = HabibColors.of(context);
     return Material(
-      color: c.hero,
-      borderRadius: BorderRadius.circular(Radii.md - 4),
+      color: c.inverseSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.md - 4),
+        // A hairline keeps the card's edge visible on dark sheets.
+        side: c.isDark ? BorderSide(color: c.line) : BorderSide.none,
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -696,7 +705,7 @@ class AccountCard extends StatelessWidget {
             gradient: LinearGradient(
               begin: AlignmentDirectional.topStart,
               end: AlignmentDirectional.bottomEnd,
-              colors: [c.primaryDeep, c.hero, c.hero],
+              colors: [c.primaryDeep, c.inverseSurface, c.inverseSurface],
             ),
           ),
           child: Row(
@@ -708,7 +717,7 @@ class AccountCard extends StatelessWidget {
                   color: c.accent,
                   borderRadius: BorderRadius.circular(Radii.sm),
                 ),
-                child: Icon(account.icon, color: c.text, size: 22),
+                child: Icon(account.icon, color: c.hero, size: 22),
               ),
               const SizedBox(width: Space.md),
               Expanded(
@@ -848,4 +857,62 @@ Future<int?> showPickerSheet(
       );
     },
   );
+}
+
+/// Settings/profile list row: icon tile, title, optional subtitle and a
+/// trailing widget (chevron by default).
+class MenuRow extends StatelessWidget {
+  const MenuRow({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+    this.destructive = false,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool destructive;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = HabibColors.of(context);
+    final fg = destructive ? c.negative : c.text;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.xs),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: Space.sm),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.sm),
+        ),
+        leading: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: c.panel,
+            borderRadius: BorderRadius.circular(Radii.sm - 2),
+          ),
+          child: Icon(icon, color: destructive ? c.negative : c.primary),
+        ),
+        title: Text(
+          title,
+          style: TextStyle(fontWeight: FontWeight.w500, color: fg),
+        ),
+        subtitle: subtitle == null
+            ? null
+            : Text(
+                subtitle!,
+                style: TextStyle(fontSize: 12, color: c.textMuted),
+              ),
+        trailing:
+            trailing ?? Icon(Icons.chevron_right_rounded, color: c.textMuted),
+        onTap: onTap,
+      ),
+    );
+  }
 }

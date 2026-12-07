@@ -21,6 +21,16 @@ Requires Flutter 3.27 or later.
 | `/dashboard` | Balance hero, quick actions, accounts, recent activity, floating nav. The avatar or menu icon opens the **side menu** |
 | `/transfer` | Transfer money: Existing payee / My accounts, big amount input, Now / Later |
 | `/bills` | Pay bills: biller, consumer no., bill details panel, pay-from card |
+| `/profile` | Profile: opened by tapping the avatar on the dashboard (☰ opens the side menu) |
+| `/settings` | Settings: **Dark mode** toggle with a circular theme reveal, plus security and notification rows |
+
+## Dark mode
+The theme follows the phone's dark/light setting on first launch. After you flip the
+**Settings → Dark mode** switch, the app remembers your choice (`shared_preferences`).
+Switching plays a **circular theme reveal**: the app snapshots the screen, switches
+the theme underneath, and grows a circular hole from the switch so the new theme spreads
+outward (`lib/theme/theme_reveal.dart`). With the phone's *reduce motion* setting on,
+it switches instantly.
 
 ## Structure
 ```

@@ -328,7 +328,7 @@ class AlternateLoginSheet extends StatelessWidget {
                   if (i > 0) const SizedBox(width: Space.md),
                   Expanded(
                     child: Material(
-                      color: i == 2 ? c.hero : c.panel,
+                      color: i == 2 ? c.inverseSurface : c.panel,
                       borderRadius: BorderRadius.circular(Radii.md - 4),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(Radii.md - 4),
