@@ -235,20 +235,22 @@ class _TopBar extends StatelessWidget {
     final c = HabibColors.of(context);
     return Row(
       children: [
-        Semantics(
-          button: true,
-          label: 'Open profile',
-          child: GestureDetector(
-            onTap: onProfile,
-            child: CircleAvatar(
-              radius: 22,
-              backgroundColor: c.accent,
-              child: Text(
-                MockData.firstName.characters.first,
-                style: TextStyle(
-                  color: c.hero,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 18,
+        Tooltip(
+          message: 'Open profile',
+          child: Semantics(
+            button: true,
+            child: GestureDetector(
+              onTap: onProfile,
+              child: CircleAvatar(
+                radius: 22,
+                backgroundColor: c.accent,
+                child: Text(
+                  MockData.firstName.characters.first,
+                  style: TextStyle(
+                    color: c.hero,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                  ),
                 ),
               ),
             ),

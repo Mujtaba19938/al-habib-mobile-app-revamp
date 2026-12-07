@@ -98,7 +98,7 @@ void main() {
     _phone(tester);
     await tester.pumpWidget(_app(AppRoutes.home));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Open profile'));
+    await tester.tap(find.byTooltip('Open profile'));
     await tester.pumpAndSettle();
     expect(find.text('Personal details'), findsOneWidget);
     expect(find.text('Certificates'), findsNothing);
