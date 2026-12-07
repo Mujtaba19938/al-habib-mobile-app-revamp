@@ -74,9 +74,7 @@ class _TransferScreenState extends State<TransferScreen> {
     messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        content: Text(
-          _when == 0 ? 'Transfer submitted' : 'Transfer scheduled',
-        ),
+        content: Text(_when == 0 ? 'Transfer submitted' : 'Transfer scheduled'),
       ),
     );
     Navigator.of(context).pop();
@@ -88,8 +86,8 @@ class _TransferScreenState extends State<TransferScreen> {
     final payeeName = _payee == null
         ? null
         : _target == 0
-            ? MockData.payees[_payee!].name
-            : MockData.accounts.skip(1).elementAt(_payee!).title;
+        ? MockData.payees[_payee!].name
+        : MockData.accounts.skip(1).elementAt(_payee!).title;
     return Scaffold(
       backgroundColor: c.surface,
       body: Column(
@@ -228,10 +226,7 @@ class _AmountInput extends StatelessWidget {
     final c = HabibColors.of(context);
     return Column(
       children: [
-        Text(
-          'Amount',
-          style: TextStyle(fontSize: 13, color: c.textMuted),
-        ),
+        Text('Amount', style: TextStyle(fontSize: 13, color: c.textMuted)),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -250,11 +245,13 @@ class _AmountInput extends StatelessWidget {
                 constraints: const BoxConstraints(minWidth: 40),
                 child: TextField(
                   controller: controller,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(
-                        RegExp(r'^\d*\.?\d{0,2}')),
+                      RegExp(r'^\d*\.?\d{0,2}'),
+                    ),
                   ],
                   textAlign: TextAlign.center,
                   style: TextStyle(

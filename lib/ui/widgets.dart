@@ -60,7 +60,10 @@ class BalanceText extends StatelessWidget {
                           ),
                         ),
                         TextSpan(text: whole, style: style),
-                        TextSpan(text: dec, style: style.copyWith(color: dim)),
+                        TextSpan(
+                          text: dec,
+                          style: style.copyWith(color: dim),
+                        ),
                       ],
               ),
             ),
@@ -104,31 +107,37 @@ class QuickActionTile extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: Column(
-        children: [
-          Material(
-            color: c.accentSoft.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(Radii.sm + 2),
-            child: InkWell(
+      // The whole tile (square + label) is the tap target.
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Column(
+          children: [
+            Material(
+              color: c.accentSoft.withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(Radii.sm + 2),
-              onTap: onTap,
-              child: SizedBox(
-                height: 56,
-                width: double.infinity,
-                child: Icon(icon, color: c.text, size: 22),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(Radii.sm + 2),
+                onTap: onTap,
+                child: SizedBox(
+                  height: 56,
+                  width: double.infinity,
+                  child: Icon(icon, color: c.text, size: 22),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: Space.sm),
-          Text(
-            label,
-            style: TextStyle(
-              color: c.onHero,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
+            const SizedBox(height: Space.sm),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: c.onHero,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -347,10 +356,10 @@ class PrimaryButton extends StatelessWidget {
       ButtonTone.black => (c.cta, c.onCta, null),
       ButtonTone.yellow => (c.accent, c.text, null),
       ButtonTone.outlineLight => (
-          Colors.transparent,
-          c.onHero,
-          BorderSide(color: c.onHero.withValues(alpha: 0.35)),
-        ),
+        Colors.transparent,
+        c.onHero,
+        BorderSide(color: c.onHero.withValues(alpha: 0.35)),
+      ),
     };
     return SizedBox(
       height: 54,
@@ -409,9 +418,11 @@ class InfoPanel extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: Space.md),
               child: Row(
                 children: [
-                  Text(
-                    rows[i].$1,
-                    style: TextStyle(color: c.textMuted, fontSize: 13),
+                  Flexible(
+                    child: Text(
+                      rows[i].$1,
+                      style: TextStyle(color: c.textMuted, fontSize: 13),
+                    ),
                   ),
                   const SizedBox(width: Space.md),
                   Expanded(
@@ -496,8 +507,9 @@ class FieldTile extends StatelessWidget {
                       value ?? placeholder,
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight:
-                            value == null ? FontWeight.w400 : FontWeight.w600,
+                        fontWeight: value == null
+                            ? FontWeight.w400
+                            : FontWeight.w600,
                         color: value == null ? c.textMuted : c.text,
                       ),
                     ),
@@ -643,12 +655,14 @@ class PillChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: fg,
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: fg,
+                  ),
                 ),
               ),
               if (icon != null) ...[

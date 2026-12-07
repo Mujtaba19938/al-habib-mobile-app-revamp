@@ -25,8 +25,9 @@ void main() {
     expect(find.text('Available balance'), findsOneWidget);
   });
 
-  testWidgets('dashboard shows balance, actions, activity; hide works',
-      (tester) async {
+  testWidgets('dashboard shows balance, actions, activity; hide works', (
+    tester,
+  ) async {
     _phone(tester);
     await tester.pumpWidget(const HabibApp(initialRoute: AppRoutes.home));
     await tester.pumpAndSettle();
@@ -60,11 +61,11 @@ void main() {
     expect(find.text('Transfer money'), findsOneWidget);
 
     TextButton transferButton() => tester.widget<TextButton>(
-          find.ancestor(
-            of: find.text('Transfer'),
-            matching: find.byType(TextButton),
-          ),
-        );
+      find.ancestor(
+        of: find.text('Transfer'),
+        matching: find.byType(TextButton),
+      ),
+    );
     expect(transferButton().onPressed, isNull);
 
     await tester.tap(find.text('Select a payee'));

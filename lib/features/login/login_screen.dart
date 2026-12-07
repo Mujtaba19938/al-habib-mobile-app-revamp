@@ -97,8 +97,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _LinkText('Forgot username?', onTap: () {}),
-                    _LinkText('Forgot password?', onTap: () {}),
+                    Flexible(
+                      child: _LinkText('Forgot username?', onTap: () {}),
+                    ),
+                    Flexible(
+                      child: _LinkText('Forgot password?', onTap: () {}),
+                    ),
                   ],
                 ),
                 const SizedBox(height: Space.lg),
@@ -234,9 +238,7 @@ class _GlassField extends StatelessWidget {
         fillColor: c.onHero.withValues(alpha: 0.08),
         enabledBorder: border,
         border: border,
-        focusedBorder: border.copyWith(
-          borderSide: BorderSide(color: c.accent),
-        ),
+        focusedBorder: border.copyWith(borderSide: BorderSide(color: c.accent)),
         contentPadding: const EdgeInsets.symmetric(vertical: Space.lg),
       ),
     );

@@ -95,9 +95,6 @@ ThemeData buildAppTheme() {
     extensions: const [c],
   );
   return base.copyWith(
-    textTheme: base.textTheme.apply(
-      bodyColor: c.text,
-      displayColor: c.text,
-    ),
+    textTheme: base.textTheme.apply(bodyColor: c.text, displayColor: c.text),
   );
 }

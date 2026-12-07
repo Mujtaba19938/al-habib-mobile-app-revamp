@@ -135,8 +135,9 @@ class SideMenu extends StatelessWidget {
               child: PrimaryButton(
                 label: 'Log out',
                 icon: Icons.power_settings_new_rounded,
-                onPressed: () => Navigator.of(context)
-                    .pushNamedAndRemoveUntil(AppRoutes.login, (_) => false),
+                onPressed: () =>
+                    Navigator.of(context)
+                        .pushNamedAndRemoveUntil(AppRoutes.login, (_) => false),
               ),
             ),
           ),

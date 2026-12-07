@@ -185,8 +185,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             const SizedBox(height: Space.xs),
                             Text(
                               'Today',
-                              style:
-                                  TextStyle(color: c.textMuted, fontSize: 12),
+                              style: TextStyle(
+                                color: c.textMuted,
+                                fontSize: 12,
+                              ),
                             ),
                             for (final a in MockData.activity)
                               ActivityRow(activity: a),
@@ -351,8 +353,12 @@ class _AccountChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = HabibColors.of(context);
     return Container(
-      padding:
-          const EdgeInsets.fromLTRB(Space.xs, Space.xs, Space.sm, Space.xs),
+      padding: const EdgeInsets.fromLTRB(
+        Space.xs,
+        Space.xs,
+        Space.sm,
+        Space.xs,
+      ),
       decoration: BoxDecoration(
         color: c.onHero.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(Radii.sm - 4),
@@ -370,10 +376,7 @@ class _AccountChip extends StatelessWidget {
             ),
           ),
           const SizedBox(width: Space.sm),
-          Text(
-            masked,
-            style: TextStyle(color: c.onHero, fontSize: 12),
-          ),
+          Text(masked, style: TextStyle(color: c.onHero, fontSize: 12)),
         ],
       ),
     );

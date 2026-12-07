@@ -37,10 +37,12 @@ class GlowHero extends StatelessWidget {
                               radius: 1.1,
                               colors: [
                                 c.accent.withValues(alpha: 0.55 * intensity),
-                                c.primaryBright
-                                    .withValues(alpha: 0.55 * intensity),
-                                c.primaryDeep
-                                    .withValues(alpha: 0.6 * intensity),
+                                c.primaryBright.withValues(
+                                  alpha: 0.55 * intensity,
+                                ),
+                                c.primaryDeep.withValues(
+                                  alpha: 0.6 * intensity,
+                                ),
                                 c.hero,
                               ],
                               stops: const [0, 0.3, 0.62, 1],
