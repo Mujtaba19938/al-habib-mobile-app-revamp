@@ -276,19 +276,21 @@ class _UtilityPills extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = HabibColors.of(context);
-    return SizedBox(
-      height: 36,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: _items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: Space.sm),
-        itemBuilder: (_, i) => PillChip(
-          label: _items[i].$2,
-          background: i == 2 ? c.primary : c.onHero.withValues(alpha: 0.1),
-          foreground: c.onHero,
-          onTap: () {},
-        ),
-      ),
+    // Wrap (not a horizontal scroller) so every pill is fully visible and
+    // its height follows the text size.
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: Space.sm,
+      runSpacing: Space.sm,
+      children: [
+        for (var i = 0; i < _items.length; i++)
+          PillChip(
+            label: _items[i].$2,
+            background: i == 2 ? c.primary : c.onHero.withValues(alpha: 0.1),
+            foreground: c.onHero,
+            onTap: () {},
+          ),
+      ],
     );
   }
 }
